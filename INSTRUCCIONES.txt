@@ -1,0 +1,44 @@
+AUTOMATIZADOR ARCA - VEPs v4
+=============================
+
+OPCION A: Ejecutar directamente (requiere Python instalado)
+------------------------------------------------------------
+1. Instalar Python desde https://python.org (tildar "Add to PATH")
+2. Abrir una terminal en esta carpeta
+3. Ejecutar:
+      pip install pandas openpyxl playwright
+      playwright install chromium
+4. Completar el Excel "Monos para manus.xlsx" con los datos
+5. Ejecutar:
+      python descargar_veps_v4.py
+
+
+OPCION B: Compilar a .exe (para distribuir sin Python)
+------------------------------------------------------
+1. Tener Python instalado (ver paso 1 de Opcion A)
+2. Hacer doble click en "compilar.bat"
+3. Esperar a que termine (puede tardar unos minutos)
+4. La carpeta dist\VEPs_ARCA\ contiene todo lo necesario
+5. Copiar esa carpeta completa al destino
+
+
+FORMATO DEL EXCEL
+-----------------
+Columnas requeridas:
+  - CUIT:          Numero de CUIT (con o sin guiones)
+  - Clave Fiscal:  Clave fiscal del contribuyente
+  - Periodo:       Formato MM/AAAA (ej: 03/2026)
+  - Obligacion:    "Monotributo" o "Autonomo"
+  - Sitio de Pago: "Pago mis cuentas", "Red Link", "Interbanking" o "QR"
+  - Cliente:       Nombre del cliente (para el nombre del PDF)
+  - Ejecutar:      "SI" para procesar, cualquier otra cosa para omitir
+
+Columnas de salida (las completa el script):
+  - Resultado:     Estado del procesamiento
+  - Importe:       Monto total del VEP
+
+
+ARCHIVOS DE SALIDA
+------------------
+  descarga_veps/[periodo]/  -> PDFs descargados
+  veps.log                  -> Log de la ultima ejecucion

@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*$*
+.vscode/
+.idea/
+.claude/
+descarga_veps/
+*.xlsx
+*.docx
+*.exe
+*.bin
